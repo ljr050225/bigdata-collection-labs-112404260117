@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+body { margin:0; padding:22px 26px 26px; background:#fff;
+       font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; color:#1f2328; }
+.head { display:flex; align-items:flex-end; justify-content:space-between;
+        border-bottom:2px solid #d0d7de; padding-bottom:8px; margin-bottom:16px; }
+.head h1 { font-size:17px; margin:0 0 4px; }
+.head .sub { font-size:12.5px; color:#57606a; }
+.head .file { font-size:12px; color:#57606a; font-family: Consolas, monospace; }
+.codebox { border:1px solid #d0d7de; border-radius:6px; overflow:hidden; margin-bottom:14px; }
+.codebox .cap { background:#eef1f4; padding:5px 12px; font-size:12px; color:#57606a;
+                border-bottom:1px solid #d0d7de; }
+table.code { width:100%; border-collapse:collapse; font-family: Consolas, "DejaVu Sans Mono", monospace;
+             font-size:13.2px; line-height:1.62; }
+table.code td { vertical-align:top; padding:0; }
+td.ln { width:42px; text-align:right; padding:0 12px 0 6px; color:#9aa4ae; user-select:none;
+        border-right:1px solid #eaeef2; background:#fbfcfd; }
+td.src { padding:0 14px 0 16px; white-space:pre; }
+tr.hl td.src { background:#fff2f0; box-shadow: inset 3px 0 0 #e5484d; }
+tr.hl td.ln { background:#ffe9e6; color:#b3261e; font-weight:600; }
+.outbox { border:1px solid #d0d7de; border-left:4px solid #2da44e; border-radius:6px;
+          background:#f6f8fa; padding:10px 12px; margin-bottom:16px; }
+.outbox .cap { font-size:11.5px; color:#57606a; margin-bottom:6px; }
+pre { margin:0; font-family: Consolas, "DejaVu Sans Mono", monospace; font-size:13px; line-height:1.6;
+      white-space:pre-wrap; word-break:break-all; }
+.outbox table.dataframe { border-collapse:collapse; font-family: Consolas, monospace; font-size:12.6px; }
+.outbox table.dataframe th, .outbox table.dataframe td { border:1px solid #d8dee4; padding:3px 9px; }
+.outbox table.dataframe th { background:#eef1f4; }
+</style></head><body>
+<div id="wrap"><div class="head"><div><h1>第四阶段 · 单元12：正式采集 3 批正文</h1><div class="sub">红色行：本次调用采集函数并开启正文，最后统计重复ID</div></div>
+<div class="file">lab03/qqmail_lab03_playwright.ipynb</div></div>
+<div class="codebox"><div class="cap">单元12 · 正式采集</div><table class="code"><tr class="hl"><td class="ln">1</td><td class="src">detail_records, _ = await collect_batches(include_details=True)</td></tr><tr class=""><td class="ln">2</td><td class="src">detail_path = save_records(detail_records, &quot;mail_details.csv&quot;, DETAIL_COLUMNS)</td></tr><tr class=""><td class="ln">3</td><td class="src">detail_df = read_records(detail_path)</td></tr><tr class=""><td class="ln">4</td><td class="src">print(&quot;正文CSV记录数：&quot;, len(detail_df))</td></tr><tr class="hl"><td class="ln">5</td><td class="src">print(&quot;重复ID数：&quot;, detail_df[&quot;邮件ID&quot;].duplicated().sum())</td></tr></table></div><div class="outbox"><div class="cap">运行输出</div><pre>第1批，新增11，累计11
+滚动后ID未变化，已到列表末尾
+正文CSV记录数： 11
+重复ID数： 0</pre></div></div><div style="height:4px"></div></body></html>
